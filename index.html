@@ -1,1067 +1,893 @@
-```html
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Site-ul oficial SF Express | Alături de tine la fiecare pas, livrând cu încredere</title>
-<link rel="icon" href="https://www-static.sf-express.com/favicon.ico" type="image/x-icon" />
-<link rel="stylesheet" href="https://www-static.sf-express.com/ssr2_blue/_next/static/css/a8c696f9af68fa6a.css" />
-<link rel="stylesheet" href="https://www-static.sf-express.com/ssr2_blue/_next/static/css/6342dbe431a51aad.css" />
-<link rel="stylesheet" href="https://www-static.sf-express.com/ssr2_blue/_next/static/css/bf6e6ed283a01099.css" />
-<link rel="stylesheet" href="https://www-static.sf-express.com/ssr2_blue/_next/static/css/e35c4c320739d18f.css" />
-<link rel="stylesheet" href="https://www-static.sf-express.com/ssr2_blue/_next/static/css/760c9425f6c24dd6.css" />
-<link rel="stylesheet" href="https://www-static.sf-express.com/ssr2_blue/_next/static/css/d1be7b3b8138bbdf.css" />
-<link rel="stylesheet" href="https://www-static.sf-express.com/ssr2_blue/_next/static/css/e90957dd565fa273.css" />
-<link rel="stylesheet" href="https://www-static.sf-express.com/ssr2_blue/_next/static/css/9b176191dd7a7d70.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LOGISTIC — Curierat Național și Urmărire Colete</title>
+
+<!-- Leaflet CSS pentru harta reală -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 <style>
+:root{
+  --g900:#092b21;--g800:#0d3b2e;--g700:#134e3c;--g600:#1c6b50;--g100:#e7f2ed;
+  --amber:#e89b35;--amber-d:#bd7415;--red:#b71c1c;
+  --ink:#1a2622;--muted:#586b63;--line:#d8e5df;--bg:#f5f9f7;--card:#ffffff;
+}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#fff;color:#333}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+svg{display:block}
 a{text-decoration:none;color:inherit}
-img{max-width:100%;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
 
-/* Header */
-.header{position:fixed;top:0;left:0;width:100%;height:80px;background:linear-gradient(135deg,#1a1a2e,#16213e);z-index:1000;display:flex;align-items:center;padding:0 40px;justify-content:space-between}
-.header-logo{display:flex;align-items:center;gap:12px}
-.header-logo img{width:50px;height:50px}
-.header-logo span{color:#fff;font-size:22px;font-weight:bold}
-.header-nav{display:flex;gap:30px}
-.header-nav a{color:#fff;font-size:16px;opacity:.85;cursor:pointer}
-.header-nav a:hover{opacity:1}
-.header-right{display:flex;align-items:center;gap:20px}
-.header-right a{color:#fff;font-size:14px;opacity:.85}
-.header-menu-btn{display:none;color:#fff;font-size:28px;background:none;border:none;cursor:pointer}
+/* ===== Bandă de sărbători ===== */
+.holiday-bar{background:linear-gradient(90deg,#092b21,#144d3b,#092b21);color:#f3e6c8;font-size:12.5px;font-weight:600;padding:8px 14px;text-align:center;letter-spacing:.2px;border-bottom:1px solid rgba(232,155,53,.35)}
+.holiday-bar span{color:var(--amber)}
 
-/* Banner */
-.banner-wrapper{position:relative;width:100%;height:500px;overflow:hidden;margin-top:0}
-.banner-slide{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;transition:opacity 1s ease-in-out}
-.banner-slide.active{opacity:1}
-.banner-slide img{width:100%;height:100%;object-fit:cover}
-.banner-search{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);width:90%;max-width:700px;z-index:10}
-.banner-search-box{background:#fff;border-radius:50px;padding:8px;display:flex;align-items:center;box-shadow:0 10px 40px rgba(0,0,0,.3)}
-.banner-search-box input{flex:1;border:none;outline:none;padding:15px 25px;font-size:16px;border-radius:50px}
-.banner-search-box button{background:#DC1E32;color:#fff;border:none;padding:15px 35px;border-radius:50px;font-size:16px;cursor:pointer;white-space:nowrap}
-.banner-search-box button:hover{background:#b01828}
-.banner-quick-links{display:flex;justify-content:center;gap:30px;margin-top:15px}
-.banner-quick-links a{color:#fff;font-size:14px;opacity:.9}
-.banner-quick-links a:hover{opacity:1;text-decoration:underline}
-.swiper-btn{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;background:rgba(0,0,0,.3);border-radius:50%;border:none;color:#fff;font-size:24px;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center}
-.swiper-btn-prev{left:20px}
-.swiper-btn-next{right:20px}
-.swiper-dots{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:5}
-.swiper-dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.5);border:none;cursor:pointer}
-.swiper-dot.active{background:#DC1E32}
+/* ===== Header ===== */
+.header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header .wrap{display:flex;align-items:center;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand .logo{width:42px;height:42px}
+.brand-name{font-size:19px;font-weight:900;color:var(--g900);letter-spacing:1.2px;line-height:1.1}
+.brand-name small{display:block;font-size:8.5px;font-weight:700;letter-spacing:2px;color:var(--amber-d);margin-top:2px}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a{font-size:14px;font-weight:600;color:var(--muted);transition:color .2s;white-space:nowrap}
+.nav a:hover{color:var(--g900)}
+.phone-chip{display:flex;align-items:center;gap:7px;border:1.5px solid var(--g700);color:var(--g700);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;white-space:nowrap;transition:background .2s,color .2s}
+.phone-chip:hover{background:var(--g700);color:#fff}
+.phone-chip svg{width:14px;height:14px}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:20px;color:var(--g900);cursor:pointer}
 
-/* Sections */
-.section{padding:80px 40px;max-width:1400px;margin:0 auto}
-.section-title{font-size:36px;text-align:center;margin-bottom:15px;color:#1a1a2e}
-.section-divider{width:60px;height:4px;background:#DC1E32;margin:0 auto 50px;border-radius:2px}
+/* Meniu mobil */
+.mobile-nav{display:none;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:12px 20px 18px;gap:12px}
+.mobile-nav.open{display:flex}
+.mobile-nav a{font-size:15px;font-weight:600;color:var(--ink);padding:6px 0;border-bottom:1px solid #f0f5f2}
+.mobile-nav a:last-child{border-bottom:none}
 
-/* Express Services */
-.services-tabs{display:flex;justify-content:center;gap:50px;margin-bottom:40px}
-.services-tab{font-size:22px;color:#999;cursor:pointer;padding-bottom:10px;border-bottom:3px solid transparent}
-.services-tab.active{color:#1a1a2e;border-bottom-color:#DC1E32}
-.services-content{display:flex;gap:40px;align-items:flex-start;min-height:500px}
-.services-image{flex:0 0 40%;position:relative}
-.services-image img{width:100%;border-radius:12px}
-.services-list{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.service-item{background:#f8f9fa;border-radius:12px;padding:25px;transition:all .3s;cursor:pointer;border:2px solid transparent}
-.service-item:hover{border-color:#DC1E32;transform:translateY(-5px);box-shadow:0 10px 30px rgba(0,0,0,.1)}
-.service-item h4{font-size:20px;margin-bottom:10px;color:#1a1a2e;display:flex;align-items:center;gap:10px}
-.service-item h4 svg{width:28px;height:28px;flex-shrink:0}
-.service-item p{font-size:14px;color:#666;line-height:1.6}
-.service-item .sub-tags{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
-.service-item .sub-tag{background:#DC1E32;color:#fff;padding:4px 12px;border-radius:20px;font-size:12px}
-.service-item .consult-btn{margin-top:15px;background:#fff;border:2px solid #DC1E32;color:#DC1E32;padding:8px 20px;border-radius:25px;cursor:pointer;font-size:14px}
-.service-item .consult-btn:hover{background:#DC1E32;color:#fff}
+/* ===== Hero ===== */
+.hero{position:relative;background:linear-gradient(135deg,var(--g900) 0%,var(--g700) 58%,#1a5d47 100%);color:#fff;overflow:hidden;padding:72px 0 132px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:42px;line-height:1.15;font-weight:800;letter-spacing:-.5px}
+.hero h1 span{color:var(--amber)}
+.hero p.sub{margin:16px 0 28px;font-size:16px;opacity:.88;max-width:540px}
+.track-card{background:#fff;border-radius:14px;padding:8px;display:flex;gap:8px;box-shadow:0 24px 60px rgba(0,0,0,.3);max-width:600px}
+.track-card input{flex:1;border:none;outline:none;padding:13px 15px;font-size:15.5px;font-weight:700;color:var(--ink);background:transparent;min-width:0;letter-spacing:.6px}
+.track-card input::placeholder{color:#94a69e;font-weight:400;letter-spacing:0}
+.track-card button{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--amber);color:#3a2204;border:none;border-radius:10px;padding:13px 24px;font-size:14.5px;font-weight:800;cursor:pointer;transition:background .2s,color .2s;white-space:nowrap}
+.track-card button:hover{background:var(--amber-d);color:#fff}
+.track-card button svg{width:16px;height:16px}
+.track-err-msg{margin-top:10px;font-size:13.5px;font-weight:600;color:#ffb8b8;display:none;align-items:center;gap:6px;max-width:600px}
+.track-err-msg.show{display:flex}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hero-chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600}
 
-/* Solutions */
-.solutions-bg-wrapper{position:relative;width:100%;border-radius:12px;overflow:hidden;margin-bottom:30px}
-.solutions-bg{width:100%;height:400px;object-fit:cover;border-radius:12px}
-.solutions-row{display:flex;flex-wrap:wrap;gap:20px}
-.solution-item{flex:1;min-width:200px;background:#f8f9fa;border-radius:12px;padding:25px;cursor:pointer;transition:all .3s;border:2px solid transparent}
-.solution-item:hover{border-color:#DC1E32;transform:translateY(-5px)}
-.solution-item img{width:40px;height:40px;margin-bottom:15px}
-.solution-item h3{font-size:20px;margin-bottom:10px}
-.solution-item p{font-size:13px;color:#666;line-height:1.5}
+/* ===== Brad de Crăciun ===== */
+.hero-side{display:flex;justify-content:center}
+.xmas-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);border-radius:20px;padding:22px 22px 18px;text-align:center;max-width:270px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.22)}
+.xmas-tree{width:132px;height:156px;margin:0 auto 10px}
+.xmas-card h3{font-size:15.5px;font-weight:700;color:#f7e4b5;letter-spacing:.3px}
+.xmas-card p{font-size:12px;opacity:.85;margin-top:4px;line-height:1.45}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.4}}
+.light-a{animation:twinkle 2.2s infinite ease-in-out}
+.light-b{animation:twinkle 2.7s .6s infinite ease-in-out}
+.light-c{animation:twinkle 1.9s 1.1s infinite ease-in-out}
 
-/* Industry Leading */
-.industry-section{background:linear-gradient(180deg,#f8f9fa,#fff);padding:80px 0}
-.industry-container{max-width:1400px;margin:0 auto;padding:0 40px}
-.industry-tabs{display:flex;justify-content:center;gap:40px;margin-bottom:50px;flex-wrap:wrap}
-.industry-tab{padding:10px 30px;border:2px solid #ddd;border-radius:30px;cursor:pointer;font-size:16px;color:#666;transition:all .3s}
-.industry-tab.active{border-color:#DC1E32;color:#DC1E32;background:#fff}
-.infrastructure-wrapper{display:flex;align-items:center;gap:60px;justify-content:center}
-.infrastructure-left{flex:0 0 350px}
-.infrastructure-left img{width:100%}
-.infrastructure-right{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
-.infra-item{text-align:center}
-.infra-label{font-size:14px;color:#666;margin-bottom:10px}
-.infra-data{font-size:32px;font-weight:bold;color:#DC1E32}
-.infra-unit{font-size:14px;color:#999}
+.hero-mtn{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:140px;z-index:1;pointer-events:none}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.track-card.err{animation:shake .32s;box-shadow:0 0 0 3px #e5484d,0 24px 60px rgba(0,0,0,.28)}
 
-/* Sustainability */
-.sustainability-wrapper{display:flex;gap:30px;justify-content:center;flex-wrap:wrap}
-.sustain-card{flex:1;min-width:280px;border-radius:16px;overflow:hidden;position:relative;cursor:pointer;transition:all .3s}
-.sustain-card:hover{transform:translateY(-10px);box-shadow:0 20px 50px rgba(0,0,0,.15)}
-.sustain-card img{width:100%;height:300px;object-fit:cover}
-.sustain-card-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.7));padding:30px 20px 20px;color:#fff}
-.sustain-card-overlay h3{font-size:22px;margin-bottom:8px}
-.sustain-card-overlay p{font-size:14px;opacity:.9}
+/* ===== Stats ===== */
+.stats{margin-top:-58px;position:relative;z-index:3}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;gap:12px;align-items:center;box-shadow:0 12px 28px rgba(9,43,33,.08)}
+.stat .ic{width:42px;height:42px;border-radius:10px;background:var(--g100);color:var(--g600);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.stat .ic svg{width:21px;height:21px}
+.stat b{font-size:17px;display:block;color:var(--g900)}
+.stat small{color:var(--muted);font-size:12px}
 
-/* News */
-.news-wrapper{display:flex;gap:40px;flex-wrap:wrap}
-.news-hot{flex:1;min-width:300px}
-.news-hot-item{margin-bottom:20px;border-radius:12px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.08)}
-.news-hot-item img{width:100%;height:200px;object-fit:cover}
-.news-hot-item h3{padding:15px;font-size:18px}
-.news-hot-item p{padding:0 15px 15px;color:#999;font-size:14px}
-.news-latest{flex:1;min-width:300px}
-.news-item{display:flex;align-items:center;gap:20px;padding:15px 0;border-bottom:1px solid #eee}
-.news-date{text-align:center;flex-shrink:0}
-.news-date span{display:block;font-size:24px;font-weight:bold;color:#DC1E32}
-.news-date small{font-size:12px;color:#999}
-.news-item a{color:#333;font-size:15px}
+/* ===== Sections ===== */
+.section{padding:70px 0 8px}
+.sec-title{font-size:27px;text-align:center;font-weight:800;color:var(--g900)}
+.sec-sub{text-align:center;color:var(--muted);font-size:14.5px;max-width:620px;margin:8px auto 0}
+.sec-div{width:54px;height:4px;background:var(--amber);border-radius:2px;margin:14px auto 36px}
 
-/* Footer */
-.footer{background:#1a1a2e;color:#fff;padding:60px 40px 30px;margin-top:80px}
-.footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px;margin-bottom:40px}
-.footer-brand{display:flex;align-items:center;gap:20px}
-.footer-brand img{width:80px;height:80px}
-.footer-brand h3{font-size:24px}
-.footer-brand p{font-size:14px;opacity:.7;margin-top:5px}
-.footer-bottom{text-align:center;padding-top:30px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;opacity:.6}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(9,43,33,.1)}
+.card .ic{width:48px;height:48px;border-radius:12px;background:var(--g100);color:var(--g600);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.card .ic svg{width:23px;height:23px}
+.card h3{font-size:17px;margin-bottom:7px;color:var(--g900)}
+.card p{font-size:13.5px;color:var(--muted)}
+.card .tags{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap}
+.card .tags span{background:var(--g100);color:var(--g700);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px}
 
-/* Scroll Toolbar */
-.scroll-toolbar{position:fixed;right:20px;bottom:20px;z-index:100;display:flex;flex-direction:column;gap:10px}
-.scroll-toolbar-item{width:60px;height:60px;background:#fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 5px 20px rgba(0,0,0,.15);cursor:pointer;font-size:12px;color:#DC1E32;text-align:center}
-.scroll-toolbar-item img{width:30px;height:30px;margin-bottom:2px}
+/* ===== Bandă națională ===== */
+.nationwide{background:linear-gradient(120deg,var(--g900),var(--g700));color:#fff;border-radius:18px;padding:34px 36px;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:26px;flex-wrap:wrap}
+.nationwide h3{font-size:22px;font-weight:800;margin-bottom:6px}
+.nationwide h3 span{color:var(--amber)}
+.nationwide p{font-size:14px;opacity:.88;max-width:560px}
+.nw-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn-gold{background:var(--amber);color:#3a2204;padding:11px 20px;border-radius:10px;font-weight:800;font-size:13.5px;white-space:nowrap}
+.btn-gold:hover{background:var(--amber-d);color:#fff}
+.btn-outline{border:1.5px solid rgba(255,255,255,.45);color:#fff;padding:10px 20px;border-radius:10px;font-weight:700;font-size:13.5px;white-space:nowrap}
+.btn-outline:hover{background:rgba(255,255,255,.12)}
 
-/* Spinner */
-#sfLoadingOverlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(255,255,255,.98);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:99999}
-.sf-spin-logo{width:120px;height:120px;animation:sfSpin 1s linear infinite}
-.sf-loading-text{margin-top:20px;font-size:18px;color:#DC1E32;font-weight:bold}
-@keyframes sfSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+/* ===== Galerie foto reală ===== */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.g-card{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 8px 24px rgba(9,43,33,.06)}
+.g-img{height:210px;position:relative;overflow:hidden;background:#dce7e2}
+.g-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.g-card:hover .g-img img{transform:scale(1.04)}
+.g-badge{position:absolute;top:12px;left:12px;background:rgba(9,43,33,.82);backdrop-filter:blur(4px);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.3px;z-index:2}
+.g-body{padding:16px 18px}
+.g-body h4{font-size:15.5px;color:var(--g900);margin-bottom:4px}
+.g-body p{font-size:13px;color:var(--muted)}
 
-/* Tracking Modal */
-#sfTrackingResult{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:99998;align-items:center;justify-content:center;overflow-y:auto;padding:20px}
-.sf-result-box{background:#fff;max-width:800px;width:100%;margin:auto;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.3);overflow:hidden}
-.sf-result-header{background:linear-gradient(135deg,#DC1E32,#b01828);color:#fff;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:2}
-.sf-result-header h2{margin:0;font-size:22px}
-.sf-close-btn{background:rgba(255,255,255,.2);border:none;color:#fff;font-size:28px;width:40px;height:40px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.sf-close-btn:hover{background:rgba(255,255,255,.3)}
-.sf-result-body{padding:30px}
-.sf-agent-box{background:linear-gradient(135deg,#DC1E32,#ff4d5e);color:#fff;border-radius:10px;padding:25px;text-align:center;margin-bottom:20px;box-shadow:0 6px 20px rgba(220,30,50,.4);animation:sfPulse 2s ease-in-out infinite}
-@keyframes sfPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
-.sf-agent-box .label{font-size:14px;opacity:.9;margin-bottom:8px}
-.sf-agent-box .email{font-size:24px;font-weight:bold;letter-spacing:1px}
-.sf-agent-box a{color:#fff;text-decoration:underline}
-.sf-map-box{border-radius:8px;overflow:hidden;border:2px solid #DC1E32;margin-bottom:10px}
-.sf-map-box iframe{width:100%;height:350px;border:0;display:block}
-#sfRouteMap{z-index:1}
-#sfRouteMap .leaflet-popup-pane,#sfRouteMap .leaflet-marker-pane{z-index:3000}
-#sfRouteMap .leaflet-control-attribution{font-size:10px !important;background:rgba(255,255,255,.7) !important;padding:1px 4px !important;line-height:1.2 !important}
-#sfRouteMap .leaflet-control-attribution a{font-size:10px !important}
-#sfRouteMap .leaflet-control-zoom{font-size:14px !important}
-#sfRouteMap{line-height:1.2}
-.sf-map-label{text-align:center;color:#666;font-size:14px;margin-bottom:20px}
-.sf-greeting{text-align:center;background:linear-gradient(90deg,#DC1E32 0%,#a01428 100%);color:#fff;padding:14px 20px;border-radius:8px;font-size:17px;font-weight:600;letter-spacing:.3px;margin-bottom:14px;box-shadow:0 4px 12px rgba(220,30,50,.25);line-height:1.5}
-.sf-greeting .sf-greeting-icon{margin:0 8px;vertical-align:middle}
-.sf-logistics-banner{position:relative;width:100%;height:140px;border-radius:10px;overflow:hidden;margin-bottom:16px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.sf-logistics-banner img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05)}
-.sf-logistics-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,44,95,.92) 0%,rgba(0,44,95,.55) 55%,rgba(0,44,95,.2) 100%);display:flex;align-items:center;padding:0 22px;color:#fff}
-.sf-logistics-brand{display:flex;align-items:center;gap:12px;line-height:1.15}
-.sf-logistics-logo{width:46px;height:46px;border-radius:50%;background:#DC1E32;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 0 0 4px rgba(255,255,255,.18)}
-.sf-logistics-text .sf-logistics-name{font-size:22px;font-weight:900;letter-spacing:.5px}
-.sf-logistics-text .sf-logistics-name span{color:#FFD400}
-.sf-logistics-text .sf-logistics-tag{font-size:12px;opacity:.9;margin-top:2px;letter-spacing:.6px;text-transform:uppercase}
-.sf-logistics-plane{position:absolute;right:18px;bottom:10px;font-size:46px;color:rgba(255,255,255,.85);transform:rotate(-12deg);filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}
-.sf-map-section-header{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#DC1E32,#b01828);color:#fff;padding:12px 18px;border-radius:8px;font-size:15px;font-weight:700;letter-spacing:.4px;margin:24px 0 10px}
-@media(max-width:600px){.sf-logistics-banner{height:110px}.sf-logistics-text .sf-logistics-name{font-size:18px}.sf-logistics-plane{font-size:34px;right:12px;bottom:6px}.sf-logistics-logo{width:38px;height:38px;font-size:18px}}
-.sf-details{background:#fff;border:1px solid #e0e0e0;border-radius:10px;overflow:hidden;margin-top:20px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
-.sf-details-header{background:linear-gradient(135deg,#DC1E32,#b01828);color:#fff;padding:14px 20px;font-size:16px;font-weight:700;letter-spacing:.4px;display:flex;align-items:center;gap:10px}
-.sf-awb-table{width:100%;border-collapse:collapse;font-size:14px}
-.sf-awb-table tr{border-bottom:1px solid #ececec}
-.sf-awb-table tr:last-child{border-bottom:none}
-.sf-awb-table td{padding:11px 16px;vertical-align:middle;border-right:1px solid #ececec}
-.sf-awb-table td:last-child{border-right:none}
-.sf-awb-table td.sf-awb-label{width:38%;background:#f5f5f5;font-weight:700;color:#1a1a1a}
-.sf-awb-table td.sf-awb-value{width:62%;background:#fff;color:#333;font-weight:400}
-.sf-awb-table td.sf-awb-value .sf-awb-pending{color:#DC1E32;font-weight:700}
-.sf-details-block+.sf-details-block{margin-top:14px}
-.sf-map-label{margin-top:14px}
+/* ===== Contact Agent ===== */
+.agent-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 30px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:14px;box-shadow:0 12px 30px rgba(9,43,33,.06)}
+.agent-item{display:flex;gap:14px;align-items:flex-start}
+.agent-item .ic{width:44px;height:44px;border-radius:11px;background:var(--g100);color:var(--g700);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.agent-item .ic svg{width:21px;height:21px}
+.agent-item small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700}
+.agent-item b{font-size:14.5px;color:var(--g900);word-break:break-word}
+.agent-item p{font-size:12.5px;color:var(--muted);margin-top:2px}
 
-@media(max-width:600px){.sf-awb-table td.sf-awb-label{width:42%}.sf-awb-table td{padding:9px 12px;font-size:13px}}
+/* ===== Footer ===== */
+.footer{background:var(--g900);color:#fff;margin-top:76px;padding:48px 0 24px}
+.footer .top{display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.12)}
+.f-brand{display:flex;gap:13px;align-items:flex-start;max-width:360px}
+.f-brand .logo{width:44px;height:44px;flex-shrink:0}
+.f-brand b{font-size:18px;letter-spacing:1px}
+.f-brand p{font-size:13px;opacity:.75;margin-top:5px}
+.f-col h4{font-size:13.5px;margin-bottom:12px;letter-spacing:.4px;color:var(--amber)}
+.f-col a,.f-col p{display:block;font-size:13.5px;opacity:.8;margin-bottom:8px}
+.f-col a:hover{opacity:1;text-decoration:underline}
+.f-legal{padding-top:20px;font-size:12px;color:rgba(255,255,255,.82);text-align:center}
 
-/* Mobile */
-@media(max-width:768px){
-.header{padding:0 15px;height:60px}
-.header-logo span{font-size:18px}
-.header-nav{display:none}
-.header-menu-btn{display:block}
-.banner-wrapper{height:300px}
-.banner-search{bottom:30px;width:95%}
-.banner-search-box{flex-direction:column;border-radius:12px}
-.banner-search-box input{width:100%;border-radius:8px}
-.banner-search-box button{width:100%;border-radius:8px;margin-top:5px}
-.banner-quick-links{flex-wrap:wrap;gap:15px}
-.section{padding:40px 15px}
-.section-title{font-size:26px}
-.services-tabs{gap:20px}
-.services-tab{font-size:18px}
-.services-content{flex-direction:column}
-.services-image{flex:none;width:100%}
-.services-list{grid-template-columns:1fr}
-.infrastructure-wrapper{flex-direction:column}
-.infrastructure-right{grid-template-columns:1fr 1fr}
-.sustainability-wrapper{flex-direction:column}
-.sustain-card{min-width:100%}
-.news-wrapper{flex-direction:column}
-#sfTrackingResult{padding:10px}
-.sf-result-box{max-width:100%;max-height:90vh;overflow-y:auto}
-.sf-result-header{padding:15px 20px;position:sticky;top:0}
-.sf-result-header h2{font-size:18px}
-.sf-close-btn{width:36px;height:36px;font-size:24px}
-.sf-result-body{padding:15px}
-.sf-agent-box{padding:15px}
-.sf-agent-box .email{font-size:18px}
-.sf-map-box iframe{height:250px}
-.footer{padding:40px 15px 20px}
-.scroll-toolbar-item{width:50px;height:50px}
-.scroll-toolbar-item img{width:25px;height:25px}
+/* ===== Spinner ===== */
+.spinner{position:fixed;inset:0;background:rgba(245,249,247,.95);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:220}
+.spinner.show{display:flex}
+.spin-ring{width:50px;height:50px;border-radius:50%;border:5px solid var(--g100);border-top-color:var(--g600);animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.spinner p{color:var(--g800);font-weight:700;font-size:14.5px}
+
+/* ===== Modal Urmărire ===== */
+.modal{position:fixed;inset:0;background:rgba(6,28,21,.64);z-index:120;display:none;align-items:center;justify-content:center;padding:12px}
+.modal.open{display:flex}
+.mbox{background:#fff;width:100%;max-width:800px;max-height:94vh;overflow-y:auto;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.mhead{position:sticky;top:0;z-index:20;background:linear-gradient(120deg,var(--g900),var(--g700));color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px}
+.mhead .mh-ic{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mhead .mh-ic svg{width:19px;height:19px;color:#fff}
+.mhead h2{font-size:16.5px;font-weight:800;line-height:1.2}
+.mhead .awb-chip{font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--amber)}
+.close-btn{margin-left:auto;background:rgba(255,255,255,.18);border:none;color:#fff;width:34px;height:34px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.close-btn:hover{background:rgba(255,255,255,.32)}
+.mbody{padding:20px 22px 24px}
+
+.prg-track{height:8px;background:#e4ede9;border-radius:99px;overflow:hidden;margin:4px 0 8px}
+.prg-fill{height:100%;width:82%;border-radius:99px;background:linear-gradient(90deg,var(--g600),var(--amber));transition:width 1s ease}
+.prg-lbls{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:16px}
+
+.mbrand{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#f2f8f5,#eaf3ef);border:1px solid var(--line);border-radius:13px;padding:13px 16px;margin-bottom:16px;flex-wrap:wrap}
+.mbrand .logo{width:38px;height:38px;flex-shrink:0}
+.mbrand-name{font-weight:900;font-size:15px;color:var(--g900);letter-spacing:.6px}
+.mbrand-sub{font-size:12px;color:var(--muted)}
+.badge-on-time{margin-left:auto;background:#e2f3ea;color:#146c43;border:1px solid #bfe3cd;font-size:11.5px;font-weight:800;padding:4px 12px;border-radius:999px;white-space:nowrap}
+
+.msec{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14.5px;color:var(--g900);margin:20px 0 8px}
+.msec .bar{width:4px;height:17px;background:var(--amber);border-radius:2px}
+
+/* Detalii tabel */
+.tblwrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:8px}
+.dtable{width:100%;border-collapse:collapse;font-size:13.5px}
+.dtable tr+tr td{border-top:1px solid var(--line)}
+.dtable td{padding:9px 13px;vertical-align:middle}
+.dtable td.k{width:42%;background:#f2f8f5;font-weight:700;font-size:12.5px;color:#3c4f47}
+.st-pill{display:inline-block;background:#fdf3e3;color:var(--amber-d);font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px}
+
+/* Banner roșu + Hartă Leaflet reală */
+.route-banner{background:#c62828;color:#fff;text-align:center;font-weight:800;font-size:14.5px;padding:11px 16px;border-radius:10px;margin:20px 0 10px;letter-spacing:.3px}
+.map-loc-label{text-align:center;font-size:13.5px;color:var(--ink);font-weight:600;margin:8px 0}
+.real-map-wrap{border:2px solid #c62828;border-radius:12px;overflow:hidden;height:360px;width:100%;position:relative;z-index:1}
+#liveMap{width:100%;height:100%}
+
+/* Timeline */
+.tl-item{position:relative;padding:0 0 16px 34px}
+.tl-item::before{content:"";position:absolute;left:9px;top:22px;bottom:-2px;width:2px;background:var(--line)}
+.tl-item:last-child::before{display:none}
+.tl-dot{position:absolute;left:0;top:1px;width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800}
+.done .tl-dot{background:var(--g600);color:#fff}
+.now .tl-dot{background:#c62828}
+.now .tl-dot::after{content:"";width:7px;height:7px;background:#fff;border-radius:50%}
+.next .tl-dot{background:#fff;border:2px solid #c9d9d2}
+.tl-title{font-weight:700;font-size:14px}
+.next .tl-title{color:#96a8a0}
+.tl-meta{font-size:12.5px;color:var(--muted)}
+.tl-meta b{color:#c62828}
+
+/* Puls pe marker */
+.pulse-dot{width:18px;height:18px;background:#c62828;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 rgba(198,40,40,.6);animation:pulseRed 1.8s infinite}
+@keyframes pulseRed{0%{box-shadow:0 0 0 0 rgba(198,40,40,.7)}70%{box-shadow:0 0 0 16px rgba(198,40,40,0)}100%{box-shadow:0 0 0 0 rgba(198,40,40,0)}}
+
+/* ===== Chatbot AI ===== */
+.chat-fab{position:fixed;bottom:18px;right:18px;z-index:150;background:var(--g900);color:#fff;border:2px solid var(--amber);border-radius:999px;padding:11px 18px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px;cursor:pointer;box-shadow:0 12px 30px rgba(9,43,33,.32);transition:transform .2s,background .2s}
+.chat-fab:hover{transform:translateY(-2px);background:var(--g700)}
+.chat-fab svg{width:19px;height:19px;color:var(--amber)}
+.chat-panel{position:fixed;bottom:76px;right:18px;width:340px;max-width:calc(100vw - 24px);height:420px;max-height:70vh;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(9,43,33,.28);z-index:160;display:none;flex-direction:column;overflow:hidden}
+.chat-panel.open{display:flex}
+.chat-head{background:linear-gradient(120deg,var(--g900),var(--g700));color:#fff;padding:13px 15px;display:flex;align-items:center;justify-content:space-between}
+.chat-head b{font-size:14px;display:block}
+.chat-head small{font-size:11px;opacity:.85;color:#cde8dc}
+.chat-close{background:none;border:none;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+.chat-msgs{flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;background:#f7faf8}
+.msg{max-width:86%;padding:8px 12px;border-radius:12px;font-size:12.5px;line-height:1.45}
+.msg.bot{background:#fff;border:1px solid var(--line);color:var(--ink);align-self:flex-start;border-bottom-left-radius:3px}
+.msg.user{background:var(--g700);color:#fff;align-self:flex-end;border-bottom-right-radius:3px}
+.chat-quick{display:flex;gap:6px;flex-wrap:wrap;padding:7px 10px;background:#f7faf8;border-top:1px solid var(--line)}
+.chat-quick button{background:#e7f2ed;color:var(--g800);border:none;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer}
+.chat-form{display:flex;border-top:1px solid var(--line);padding:7px;gap:6px;background:#fff}
+.chat-form input{flex:1;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;outline:none;min-width:0}
+.chat-form button{background:var(--g900);color:var(--amber);border:none;border-radius:8px;padding:0 13px;font-weight:800;font-size:12.5px;cursor:pointer}
+
+/* ===== Responsive Telefon & Tabletă ===== */
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-side{justify-content:center}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .agent-box{grid-template-columns:1fr}
+  .nav,.phone-chip{display:none}
+  .menu-btn{display:block}
 }
-/* === Full Footer Styles === */
-.footer-container{max-width:1400px;margin:0 auto}
-.footer-business-row{
-  display:flex;justify-content:space-around;flex-wrap:wrap;gap:20px;
-  padding:30px 0;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:40px
-}
-.footer-biz-item{display:flex;align-items:center;gap:10px;cursor:pointer;opacity:.8;transition:opacity .3s}
-.footer-biz-item:hover{opacity:1}
-.footer-biz-item img{width:40px;height:40px}
-.footer-biz-item span{color:#fff;font-size:15px}
-
-.footer-links-wrapper{
-  display:grid;grid-template-columns:repeat(5,1fr);gap:40px;margin-bottom:40px
-}
-.footer-col h4{
-  color:#fff;font-size:16px;margin-bottom:20px;font-weight:600
-}
-.footer-col ul{list-style:none}
-.footer-col ul li{margin-bottom:12px}
-.footer-col ul li a{color:rgba(255,255,255,.7);font-size:14px;cursor:pointer;transition:color .3s}
-.footer-col ul li a:hover{color:#DC1E32}
-.footer-col ul li{color:rgba(255,255,255,.7);font-size:14px;line-height:1.8}
-
-.footer-social{display:flex;gap:10px;margin-top:15px}
-.social-icon{
-  width:36px;height:36px;background:rgba(255,255,255,.1);border-radius:50%;
-  display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;cursor:pointer;transition:all .3s
-}
-.social-icon:hover{background:#DC1E32;transform:translateY(-3px)}
-
-.footer-friend-links{
-  display:flex;flex-wrap:wrap;gap:15px;align-items:center;
-  padding:20px 0;border-top:1px solid rgba(255,255,255,.1);
-  border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:20px
-}
-.footer-friend-links span{color:rgba(255,255,255,.5);font-size:13px}
-.footer-friend-links a{color:rgba(255,255,255,.7);font-size:13px;cursor:pointer}
-.footer-friend-links a:hover{color:#DC1E32}
-
-.footer-bottom-bar{text-align:center;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
-.footer-security{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;margin-bottom:15px}
-.footer-security span{
-  padding:5px 15px;border:1px solid rgba(255,255,255,.2);border-radius:4px;
-  font-size:12px;color:rgba(255,255,255,.6);cursor:pointer
-}
-.footer-legal{margin-bottom:10px;font-size:13px}
-.footer-legal a{color:rgba(255,255,255,.6);cursor:pointer}
-.footer-legal a:hover{color:#fff}
-
-/* Responsive */
-@media(max-width:768px){
-  .footer-links-wrapper{grid-template-columns:repeat(2,1fr);gap:25px}
-  .footer-business-row{gap:15px}
-  .footer-biz-item span{font-size:13px}
-  .footer-friend-links{flex-direction:column;align-items:flex-start}
+@media(max-width:680px){
+  .hero{padding:52px 0 110px}
+  .hero h1{font-size:29px}
+  .hero p.sub{font-size:14.5px}
+  .stats .wrap,.cards,.gallery{grid-template-columns:1fr}
+  .track-card{flex-direction:column}
+  .track-card button{width:100%}
+  .nationwide{padding:24px 20px}
+  .mbody{padding:16px 14px 20px}
+  .real-map-wrap{height:270px}
+  .dtable td.k{width:44%}
+  .badge-on-time{margin-left:0}
 }
 </style>
 </head>
 <body>
 
-<!-- Header -->
+<!-- ===================== BANDĂ SĂRBĂTORI ===================== -->
+<div class="holiday-bar">
+  🎄 <span>Crăciun Fericit &amp; Sărbători cu Bucurie</span> din partea echipei LOGISTIC — Livrările naționale și suportul 24/7 funcționează non-stop!
+</div>
+
+<!-- ===================== HEADER ===================== -->
 <header class="header">
-  <div class="header-logo">
-    <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/ic-white-logo.abea573f.png" alt="SF Express" />
-    <span>SF Express</span>
+  <div class="wrap">
+    <a href="#acasa" class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="1" y="1" width="46" height="46" rx="12" fill="#092b21"/>
+        <path d="M12 13 H19 V31 H36 V37 H12 Z" fill="#e89b35"/>
+        <path d="M25 13 H36 V24 L31 19 L25 25 Z" fill="#ffffff" opacity=".9"/>
+      </svg>
+      <div class="brand-name">LOGISTIC<small>CURIERAT NAȚIONAL &amp; EXTERN</small></div>
+    </a>
+    <nav class="nav">
+      <a href="#acasa">Acasă</a>
+      <a href="#servicii">Servicii</a>
+      <a href="#galerie">Poze Livrări</a>
+      <a href="#contact">Contact Agent</a>
+    </nav>
+    <a href="tel:0800555555" class="phone-chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+      Linie: 0800 555 555
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Meniu">☰</button>
   </div>
-  <nav class="header-nav">
-    <a>Acasă</a>
-    <a>Servicii și soluții</a>
-    <a>Asistență clienți</a>
-    <a>Dezvoltare durabilă</a>
-    <a>Despre noi</a>
-  </nav>
-  <div class="header-right">
-    <a>China Continentală</a>
-    <a>Autentificare / Înregistrare</a>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#acasa">Acasă</a>
+    <a href="#servicii">Servicii</a>
+    <a href="#galerie">Poze Livrări</a>
+    <a href="#contact">Contact Agent</a>
+    <a href="tel:0800555555" style="color:#134e3c">📞 Linie Agent: 0800 555 555</a>
   </div>
-  <button class="header-menu-btn">☰</button>
 </header>
 
-<!-- Banner -->
-<div class="banner-wrapper" id="bannerWrapper">
-  <div class="banner-slide active">
-    <img src="https://www-static.sf-express.com/uploads/1_BANNER_PC_5760x2340px_2f81dfcd76.jpg" alt="Banner 1" />
-  </div>
-  <div class="banner-slide">
-    <img src="https://www-static.sf-express.com/uploads/5760x2340_6c46b62900.jpg" alt="Banner 2" />
-  </div>
-  <div class="banner-slide">
-    <img src="https://www-static.sf-express.com/uploads/5760x2340_2ba0b0860d.jpg" alt="Banner 3" />
-  </div>
-  <div class="banner-slide">
-    <img src="https://www-static.sf-express.com/uploads/5760x2340_08bc093862.jpg" alt="Banner 4" />
-  </div>
-  <div class="banner-slide">
-    <img src="https://www-static.sf-express.com/uploads/pc_57f766cecd.jpg" alt="Banner 5" />
-  </div>
-    <div class="banner-slide">
-    <img src="https://www-static.sf-express.com/uploads/mid-autumn-sf-express-reunion.jpg" alt="Mid-Autumn Reunion" />
-  </div>
-  
-  <button class="swiper-btn swiper-btn-prev" onclick="changeBanner(-1)">‹</button>
-  <button class="swiper-btn swiper-btn-next" onclick="changeBanner(1)">›</button>
-  <div class="swiper-dots" id="swiperDots"></div>
-  
-  <div class="banner-search">
-    <div class="banner-search-box">
-      <input type="text" id="sfWaybillInput" placeholder="Introduceți numărul AWB" onkeydown="if(event.key==='Enter'){event.preventDefault();sfTrackParcel();}" />
-      <button onclick="sfTrackParcel()">Urmărește</button>
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="acasa">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Transport rapid &amp;<br><span>livrare națională</span></h1>
+      <p class="sub">Urmărire în timp real pe hartă reală, dovadă foto la livrare și agenți dedicați care conectează Europa de orice adresă din România.</p>
+      <div class="track-card" id="trackCard">
+        <input id="awb" type="text" placeholder="Introduceți numărul AWB (ex.: QQ12345)" autocomplete="off" spellcheck="false" aria-label="Număr AWB">
+        <button id="trackBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          Urmărește Coletul
+        </button>
+      </div>
+      <div class="track-err-msg" id="trackErrMsg" role="alert">
+        ⚠ Numărul AWB nu a fost găsit. Verificați codul și încercați din nou.
+      </div>
+      <div class="hero-chips">
+        <span>Livrăm în toată țara</span>
+        <span>Dovadă foto la livrare</span>
+        <span>Suport agent 24/7</span>
+      </div>
     </div>
-    <div class="banner-quick-links">
-      <a>Trimite un colet</a>
-      <a>Puncte de lucru</a>
-      <a>Tarife și timpi de livrare</a>
-      <a>Arie de acoperire</a>
+
+    <div class="hero-side">
+      <div class="xmas-card">
+        <svg class="xmas-tree" viewBox="0 0 140 165" aria-label="Brad de Crăciun">
+          <polygon points="70,6 74,17 86,17 76,24 80,35 70,28 60,35 64,24 54,17 66,17" fill="#f3c65d"/>
+          <polygon points="70,24 34,74 106,74" fill="#186048"/>
+          <polygon points="70,50 24,106 116,106" fill="#134e3c"/>
+          <polygon points="70,76 14,138 126,138" fill="#0d3b2e"/>
+          <rect x="60" y="138" width="20" height="22" rx="3" fill="#5c3d24"/>
+          <circle class="light-a" cx="56" cy="60" r="3.5" fill="#e89b35"/>
+          <circle class="light-b" cx="82" cy="64" r="3" fill="#ffdf8e"/>
+          <circle class="light-c" cx="46" cy="92" r="3.5" fill="#e05a47"/>
+          <circle class="light-a" cx="72" cy="86" r="3.5" fill="#ffdf8e"/>
+          <circle class="light-b" cx="94" cy="96" r="3.5" fill="#e89b35"/>
+          <circle class="light-c" cx="38" cy="126" r="4" fill="#e89b35"/>
+          <circle class="light-a" cx="62" cy="118" r="3.5" fill="#e05a47"/>
+          <circle class="light-b" cx="88" cy="124" r="4" fill="#ffdf8e"/>
+          <circle class="light-c" cx="106" cy="130" r="3.2" fill="#e05a47"/>
+        </svg>
+        <h3>Crăciun Fericit 2026</h3>
+        <p>Sărbători fericite din partea echipei LOGISTIC. Rutele expres rămân active la nivel național.</p>
+      </div>
+    </div>
+  </div>
+  <svg class="hero-mtn" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 140 L0 95 L180 35 L340 90 L500 45 L680 106 L860 30 L1040 98 L1240 48 L1440 92 L1440 140 Z" fill="rgba(255,255,255,.06)"/>
+  </svg>
+</section>
+
+<!-- ===================== STATS ===================== -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stat">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></div>
+      <div><b>128.000+</b><small>colete livrate lunar</small></div>
+    </div>
+    <div class="stat">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <div><b>96,4%</b><small>livrări ajunse la timp</small></div>
+    </div>
+    <div class="stat">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+      <div><b>Național</b><small>acoperire în toată țara</small></div>
+    </div>
+    <div class="stat">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/></svg></div>
+      <div><b>24 / 7</b><small>asistență agenți dedicați</small></div>
     </div>
   </div>
 </div>
 
-<!-- Express Services -->
-<section class="section">
-  <h2 class="section-title">Servicii integrate de logistică și lanț de aprovizionare</h2>
-  <div class="section-divider"></div>
-  <div class="services-tabs">
-    <div class="services-tab active" id="tabPersonal" onclick="switchTab('personal')">Persoane fizice</div>
-    <div class="services-tab" id="tabBusiness" onclick="switchTab('business')">Companii</div>
-  </div>
-  
-  <div class="services-content" id="personalServices">
-    <div class="services-image">
-      <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/customer-expand-main.ba4afebf.png" alt="Persoane fizice" id="servicesMainImg" />
-    </div>
-    <div class="services-list">
-      <div class="service-item" onmouseover="changeServiceImage('https://www-static.sf-express.com/ssr2_blue/_next/static/media/instant.067d1db4.png')">
-        <h4><svg viewBox="0 0 28 28" fill="#DC1E32"><circle cx="14" cy="14" r="13" fill="#DC1E32"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2" fill="none"/></svg> Livrare rapidă în oraș</h4>
-        <p>Curier dedicat, livrare în câteva ore</p>
-        <div class="sub-tags"><span class="sub-tag">Curier dedicat</span><span class="sub-tag">Livrare în câteva ore</span></div>
-        <button class="consult-btn">Solicită consultanță</button>
+<!-- ===================== SERVICII ===================== -->
+<section class="section" id="servicii">
+  <div class="wrap">
+    <h2 class="sec-title">Serviciile Noastre Principale</h2>
+    <p class="sec-sub">Logistică de încredere pentru transport internațional și distribuție rapidă oriunde în România.</p>
+    <div class="sec-div"></div>
+    <div class="cards">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3>Curierat Internațional Expres</h3>
+        <p>Livrări din Europa direct la adresa destinatarului, cu vămuire inclusă și urmărire pe hartă în timp real.</p>
+        <div class="tags"><span>2–5 zile</span><span>Vămuire inclusă</span></div>
       </div>
-      <div class="service-item" onmouseover="changeServiceImage('https://www-static.sf-express.com/ssr2_blue/_next/static/media/delivery.523ec409.png')">
-        <h4><svg viewBox="0 0 28 28" fill="#DC1E32"><circle cx="14" cy="14" r="13" fill="#DC1E32"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2" fill="none"/></svg> Curierat standard</h4>
-        <p>Livrare rapidă, fără griji, servicii atente</p>
-        <div class="sub-tags"><span class="sub-tag">Livrare rapidă</span><span class="sub-tag">Fără griji</span></div>
-        <button class="consult-btn">Solicită consultanță</button>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="14" height="12" rx="2"/><path d="M15 10h4l3 3v5h-7z"/><circle cx="6" cy="19" r="1.6"/><circle cx="18" cy="19" r="1.6"/></svg></div>
+        <h3>Livrăm în Toată Țara</h3>
+        <p>Rețea completă de curierat ușă la ușă în toate județele, cu fereastră orară și notificare SMS înainte de sosire.</p>
+        <div class="tags"><span>A 2-a zi</span><span>Flotă națională</span></div>
       </div>
-      <div class="service-item" onmouseover="changeServiceImage('https://www-static.sf-express.com/ssr2_blue/_next/static/media/heavy.9c7ccbc6.png')">
-        <h4><svg viewBox="0 0 28 28" fill="#DC1E32"><circle cx="14" cy="14" r="13" fill="#DC1E32"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2" fill="none"/></svg> Colete agabaritice</h4>
-        <p>Peste 20 kg, timp stabil, urcare la etaj / instalare</p>
-        <div class="sub-tags"><span class="sub-tag">Peste 20 kg</span><span class="sub-tag">Urcare la etaj / instalare</span></div>
-        <button class="consult-btn">Solicită consultanță</button>
-      </div>
-      <div class="service-item" onmouseover="changeServiceImage('https://www-static.sf-express.com/ssr2_blue/_next/static/media/cold.ea8fbd58.png')">
-        <h4><svg viewBox="0 0 28 28" fill="#DC1E32"><circle cx="14" cy="14" r="13" fill="#DC1E32"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2" fill="none"/></svg> Transport frigorific</h4>
-        <p>Controlul temperaturii alimentelor, lanț frigorific complet</p>
-        <div class="sub-tags"><span class="sub-tag">Control temperatură alimente</span><span class="sub-tag">Lanț frigorific complet</span></div>
-        <button class="consult-btn">Solicită consultanță</button>
-      </div>
-      <div class="service-item" onmouseover="changeServiceImage('https://www-static.sf-express.com/ssr2_blue/_next/static/media/medicine.43bf6516.png')">
-        <h4><svg viewBox="0 0 28 28" fill="#DC1E32"><circle cx="14" cy="14" r="13" fill="#DC1E32"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2" fill="none"/></svg> Transport farmaceutic</h4>
-        <p>Control precis al temperaturii, certificare GSP</p>
-        <div class="sub-tags"><span class="sub-tag">Control precis temperatură</span><span class="sub-tag">Certificare GSP</span></div>
-        <button class="consult-btn">Solicită consultanță</button>
-      </div>
-      <div class="service-item" onmouseover="changeServiceImage('https://www-static.sf-express.com/ssr2_blue/_next/static/media/international.acc42e81.png')">
-        <h4><svg viewBox="0 0 28 28" fill="#DC1E32"><circle cx="14" cy="14" r="13" fill="#DC1E32"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2" fill="none"/></svg> Expedieri internaționale</h4>
-        <p>Timpi stabili, vămuire eficientă, rețea extinsă de servicii</p>
-        <div class="sub-tags"><span class="sub-tag">Timpi stabili</span><span class="sub-tag">Vămuire eficientă</span></div>
-        <button class="consult-btn">Solicită consultanță</button>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+        <h3>Livrare Verificată Foto</h3>
+        <p>Fiecare colet este înregistrat cu poze la preluare și confirmare digitală la predarea către destinatar.</p>
+        <div class="tags"><span>Ora exactă</span><span>Verificat agent</span></div>
       </div>
     </div>
-  </div>
-  
-  <div class="services-content" id="businessServices" style="display:none">
-    <div class="services-image">
-      <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/business-expand-main.8872f5d4.png" alt="Companii" />
-    </div>
-    <div class="services-list">
-      <div class="service-item">
-        <h4><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#DC1E32"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2" fill="none"/></svg> Servicii logistice</h4>
-        <p>Servicii integrate de curierat și logistică door-to-door de înaltă calitate, rapide, sigure și atente</p>
-        <div class="sub-tags"><span class="sub-tag">Servicii curierat</span><span class="sub-tag">Transport agabaritic</span><span class="sub-tag">Transport frigorific</span></div>
-        <button class="consult-btn">Solicită consultanță</button>
+
+    <div class="nationwide">
+      <div>
+        <h3><span>Livrăm în toată țara</span> — rapid și în siguranță</h3>
+        <p>Aveți nevoie de asistență urgentă sau confirmarea statusului? Contactați direct un agent LOGISTIC non-stop.</p>
       </div>
-      <div class="service-item">
-        <h4><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#DC1E32"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2" fill="none"/></svg> Servicii de depozitare</h4>
-        <p>Bazate pe o rețea densă de depozite, transport puternic, operare eficientă și sisteme inteligente</p>
-        <div class="sub-tags"><span class="sub-tag">Depozitare și distribuție integrată</span><span class="sub-tag">Depozite frigorifice</span></div>
-        <button class="consult-btn">Solicită consultanță</button>
-      </div>
-      <div class="service-item">
-        <h4><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#DC1E32"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2" fill="none"/></svg> Servicii tehnologice</h4>
-        <p>Adaptate specificului fiecărei industrii, sub formă de produse inteligente pentru lanțul de aprovizionare și curierat</p>
-        <div class="sub-tags"><span class="sub-tag">Software inteligent curierat</span><span class="sub-tag">Hardware inteligent</span></div>
-        <button class="consult-btn">Solicită consultanță</button>
+      <div class="nw-actions">
+        <a href="tel:0800555555" class="btn-gold">Sună Agent: 0800 555 555</a>
+        <a href="mailto:nitounao@gmail.com" class="btn-outline">Trimite E-mail</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Solutions -->
-<section class="section">
-  <h2 class="section-title">Soluții pentru lanțul de aprovizionare adaptate fiecărei industrii</h2>
-  <div class="section-divider"></div>
-  <div class="solutions-bg-wrapper">
-    <img class="solutions-bg" id="solutionsBg" src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/car-bg.2a5c8e5b.jpg" alt="Solutions BG" />
-  </div>
-  <div class="solutions-row">
-    <div class="solution-item" onmouseover="changeSolutionBg('car')">
-      <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/car-ic.223ebeb4.png" />
-      <h3>Auto</h3>
-      <p>Pentru industria auto, oferim servicii end-to-end pentru lanțul de aprovizionare bazate pe soluții personalizate și digitalizare</p>
-    </div>
-    <div class="solution-item" onmouseover="changeSolutionBg('hightech')">
-      <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/hightech-ic.0f315ac8.png" />
-      <h3>High-Tech</h3>
-      <p>Concentrați pe domeniile „terminale, rețele, cloud și cipuri”, oferim clienților soluții inteligente integrate end-to-end</p>
-    </div>
-    <div class="solution-item" onmouseover="changeSolutionBg('household')">
-      <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/household-ic.c8edaa6d.png" />
-      <h3>Echipamente industriale</h3>
-      <p>Bazându-ne pe o infrastructură operațională solidă și tehnologie digitală, depășim barierele canalelor tradiționale</p>
-    </div>
-    <div class="solution-item" onmouseover="changeSolutionBg('product')">
-      <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/product-ic.50ba67db.png" />
-      <h3>Bunuri de larg consum</h3>
-      <p>Bazat pe serviciile eficiente și stabile de depozitare și distribuție SF, realizăm onorarea digitală end-to-end a comenzilor</p>
-    </div>
-  </div>
-  <div class="solutions-row" style="margin-top:20px">
-    <div class="solution-item" onmouseover="changeSolutionBg('fresh')">
-      <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/fresh-ic.a52f15c2.png" />
-      <h3>Alimente proaspete și retail</h3>
-      <p>Datorită rețelei puternice de transport și depozitării de calitate, oferim servicii de lanț frigorific controlate integral</p>
-    </div>
-    <div class="solution-item" onmouseover="changeSolutionBg('ecommerce')">
-      <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/ecommerce-ic.a29c1a7a.png" />
-      <h3>Retail și HoReCa</h3>
-      <p>Pentru clienții platformelor e-commerce, oferim servicii de curierat axate pe costuri optime, rapiditate și calitate</p>
-    </div>
-    <div class="solution-item" onmouseover="changeSolutionBg('medical')">
-      <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/medical-ic.47a4cb2e.png" />
-      <h3>Științele vieții și farmaceutice</h3>
-      <p>Pentru medicamente, vaccinuri și dispozitive medicale, oferim soluții logistice end-to-end pentru lanțul de aprovizionare medical</p>
-    </div>
-    <div class="solution-item" onmouseover="changeSolutionBg('finance')">
-      <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/finance-ic.cc95fc36.png" />
-      <h3>Finanțe și asigurări</h3>
-      <p>Pentru clienții din sectorul financiar și al asigurărilor, oferim soluții dedicate adaptate scenariilor specifice</p>
-    </div>
-    <div class="solution-item" onmouseover="changeSolutionBg('government')">
-      <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/government-ic.0983d14f.png" />
-      <h3>Instituții publice și companii</h3>
-      <p>Pentru instituții guvernamentale și companii de stat, oferim soluții integrate de lanț de aprovizionare bazate pe tehnologie</p>
-    </div>
-  </div>
-</section>
-
-<!-- Industry Leading -->
-<section class="industry-section">
-  <div class="industry-container">
-    <h2 class="section-title">Puterea noastră operațională</h2>
-    <div class="section-divider"></div>
-    <div class="industry-tabs">
-      <div class="industry-tab active">Infrastructură logistică globală</div>
-      <div class="industry-tab">Servicii logistice integrate end-to-end</div>
-      <div class="industry-tab">Motor tehnologic pentru transformarea digitală a logisticii</div>
-    </div>
-    <div class="infrastructure-wrapper">
-      <div class="infrastructure-left">
-        <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/orbit-pic.fdec0b5a.png" alt="Orbit" style="animation:sfSpin 30s linear infinite" />
-      </div>
-      <div class="infrastructure-right">
-        <div class="infra-item">
-          <div class="infra-label">Acoperire la nivel de prefectură în China</div>
-          <div class="infra-data">100<span class="infra-unit">%</span></div>
+<!-- ===================== GALERIE FOTO REALĂ ===================== -->
+<section class="section" id="galerie">
+  <div class="wrap">
+    <h2 class="sec-title">Poze Livrări &amp; Flota Noastră</h2>
+    <p class="sec-sub">Clienți mulțumiți primindu-și coletele și dubele noastre de logistică active pe traseu.</p>
+    <div class="sec-div"></div>
+    <div class="gallery">
+      <div class="g-card">
+        <div class="g-img">
+          <span class="g-badge">LIVRARE LA UȘĂ</span>
+          <img src="https://images.unsplash.com/photo-1607166452427-7e4477079cb9?auto=format&fit=crop&w=800&q=80" alt="Client zâmbind în timp ce primește coletul" loading="lazy">
         </div>
-        <div class="infra-item">
-          <div class="infra-label">Acoperire la nivel de județ în China</div>
-          <div class="infra-data">99.9<span class="infra-unit">%</span></div>
-        </div>
-        <div class="infra-item">
-          <div class="infra-label">Puncte de lucru proprii, agenții și parteneri interni</div>
-          <div class="infra-data">Peste 350.000<span class="infra-unit">puncte</span></div>
-        </div>
-        <div class="infra-item">
-          <div class="infra-label">Acoperire curierat internațional, marfă și lanț de aprovizionare</div>
-          <div class="infra-data">94<span class="infra-unit">țări și regiuni</span></div>
-        </div>
-        <div class="infra-item">
-          <div class="infra-label">Acoperire colete mici internaționale</div>
-          <div class="infra-data">186<span class="infra-unit">țări și regiuni</span></div>
-        </div>
-        <div class="infra-item">
-          <div class="infra-label">Puncte de lucru proprii, agenții și parteneri externi</div>
-          <div class="infra-data">Peste 90.000<span class="infra-unit">puncte</span></div>
+        <div class="g-body">
+          <h4>Clienți mulțumiți la predare</h4>
+          <p>Curierii noștri livrează coletele intacte, cu zâmbetul pe buze, direct la ușa destinatarului.</p>
         </div>
       </div>
-    </div>
-    <p style="text-align:center;color:#999;margin-top:20px;font-size:14px">Peste 1.500 de depozite administrate, suprafață globală de depozitare de peste 14,65 milioane m² | Date valabile la 30 iunie 2026</p>
-  </div>
-</section>
-
-<!-- Sustainability -->
-<section class="section">
-  <h2 class="section-title">Dezvoltare durabilă</h2>
-  <div class="section-divider"></div>
-  <p style="text-align:center;color:#666;margin-bottom:40px;font-size:16px;line-height:2">
-    Fiecare expediere încredințată nouă este atât o promisiune, cât și o dovadă de încredere<br>Sperăm ca prin fiecare livrare<br>Să promovăm cooperarea, să creăm un viitor mai bun și să multiplicăm valoarea împreună cu dumneavoastră
-  </p>
-  <div class="sustainability-wrapper">
-    <div class="sustain-card">
-      <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/corporate-governance-pic.54df1f3b.png" />
-      <div class="sustain-card-overlay">
-        <h3>Guvernanță corporativă</h3>
-        <p>Promovăm împreună dezvoltarea de înaltă calitate</p>
+      <div class="g-card">
+        <div class="g-img">
+          <span class="g-badge">FLOTĂ LOGISTIC</span>
+          <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" alt="Dubă și depozit logistic" loading="lazy">
+        </div>
+        <div class="g-body">
+          <h4>Dube și Centre de Sortare</h4>
+          <p>Flotă modernă monitorizată GPS pe rute internaționale și naționale, 7 zile din 7.</p>
+        </div>
       </div>
-    </div>
-    <div class="sustain-card">
-      <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/low-carbon-pic.ed8caac2.png" />
-      <div class="sustain-card-overlay">
-        <h3>Viitor cu zero emisii de carbon</h3>
-        <p>Împreună spre obiectivele de neutralitate climatică</p>
-      </div>
-    </div>
-    <div class="sustain-card">
-      <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/social-care-pic.f86e194f.png" />
-      <div class="sustain-card-overlay">
-        <h3>Responsabilitate socială</h3>
-        <p>Construim împreună o viață mai bună</p>
-      </div>
-    </div>
-    <div class="sustain-card">
-      <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/talents-pic.cfa9c1af.png" />
-      <div class="sustain-card-overlay">
-        <h3>Parteneri și talente</h3>
-        <p>Creăm împreună posibilități nelimitate</p>
+      <div class="g-card">
+        <div class="g-img">
+          <span class="g-badge">PREDARE RAPIDĂ</span>
+          <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=800&q=80" alt="Curier predând un colet unui client" loading="lazy">
+        </div>
+        <div class="g-body">
+          <h4>Predare cu confirmare</h4>
+          <p>Fiecare predare este verificată cu semnătură digitală și poză atașată numărului AWB.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- News -->
-<section class="section">
-  <h2 class="section-title">Știri și noutăți</h2>
-  <div class="section-divider"></div>
-  <div class="news-wrapper">
-    <div class="news-hot">
-      <div class="news-hot-item">
-        <img src="https://www-static.sf-express.com/uploads/lulu_c067d7e190.png" />
-        <h3>Centrul logistic lululemon din Wuhan a fost inaugurat; echipamentele automatizate SF + RFID modernizează digital lanțul de aprovizionare</h3>
-        <p>16.09.2026</p>
+<!-- ===================== CONTACT AGENT ===================== -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <h2 class="sec-title">Contactați un Agent</h2>
+    <p class="sec-sub">Suport direct pentru urmărirea coletelor, instrucțiuni de livrare și urgențe.</p>
+    <div class="sec-div"></div>
+    <div class="agent-box">
+      <div class="agent-item">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div>
+          <small>E-mail Agent Contact</small>
+          <b><a href="mailto:nitounao@gmail.com">nitounao@gmail.com</a></b>
+          <p>Răspuns mediu în sub 30 de minute</p>
+        </div>
       </div>
-      <div class="news-hot-item">
-        <img src="https://www-static.sf-express.com/uploads/2_1fe3802afb.png" />
-        <h3>SF Express și Alibaba au încheiat un parteneriat strategic</h3>
-        <p>10.09.2026</p>
+      <div class="agent-item">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg></div>
+        <div>
+          <small>Linie Fierbinte Agent (24/7)</small>
+          <b><a href="tel:0800555555">0800 555 555</a></b>
+          <p>Apel gratuit în toată țara</p>
+        </div>
       </div>
-    </div>
-    <div class="news-latest">
-      <div class="news-item">
-        <div class="news-date"><span>19</span><small>Aug</small></div>
-        <a>Actualizare completă a gamei de servicii de livrare rapidă SF</a>
-      </div>
-      <div class="news-item">
-        <div class="news-date"><span>16</span><small>Aug</small></div>
-        <a>Prima captură a sezonului de pescuit! Logistica integrată SF livrează fructe de mare proaspete direct la mii de familii</a>
-      </div>
-      <div class="news-item">
-        <div class="news-date"><span>20</span><small>Aug</small></div>
-        <a>Depozitare și expediere într-un singur pas! Mini-depozitele urbane SF 2.0 oferă fiecărui obiect un „administrator dedicat”</a>
-      </div>
-      <div class="news-item">
-        <div class="news-date"><span>09</span><small>Iul</small></div>
-        <a>SF sprijină inaugurarea oficială a centrului inteligent de livrare New Balance din China</a>
+      <div class="agent-item">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div>
+          <small>Asistent AI Live</small>
+          <b>Ajutor instant online</b>
+          <p>Apăsați butonul din dreapta jos</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
-<!-- Complete Footer -->
+
+<!-- ===================== FOOTER ===================== -->
 <footer class="footer">
-  <div class="footer-container">
-    <!-- Business Modules Row -->
-    <div class="footer-business-row">
-      <div class="footer-biz-item">
-        <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/ic-white-logo.abea573f.png" alt="SF Express" />
-        <span>SF Express</span>
-      </div>
-      <div class="footer-biz-item">
-        <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/ic-white-logo.abea573f.png" alt="SF Freight" />
-        <span>SF Freight</span>
-      </div>
-      <div class="footer-biz-item">
-        <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/ic-white-logo.abea573f.png" alt="SF Cold Chain" />
-        <span>SF Cold Chain</span>
-      </div>
-      <div class="footer-biz-item">
-        <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/ic-white-logo.abea573f.png" alt="SF Pharma" />
-        <span>SF Pharma</span>
-      </div>
-      <div class="footer-biz-item">
-        <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/ic-white-logo.abea573f.png" alt="SF International" />
-        <span>SF International</span>
-      </div>
-      <div class="footer-biz-item">
-        <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/ic-white-logo.abea573f.png" alt="SF Same City" />
-        <span>SF Same City</span>
-      </div>
-      <div class="footer-biz-item">
-        <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/ic-white-logo.abea573f.png" alt="SF Finance" />
-        <span>SF Finance</span>
-      </div>
-      <div class="footer-biz-item">
-        <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/ic-white-logo.abea573f.png" alt="SF Tech" />
-        <span>SF Tech</span>
-      </div>
-    </div>
-
-    <!-- Multi-column Links -->
-    <div class="footer-links-wrapper">
-      <div class="footer-col">
-        <h4>Despre SF</h4>
-        <ul>
-          <li><a>Profilul companiei</a></li>
-          <li><a>Cultură organizațională</a></li>
-          <li><a>Istoric</a></li>
-          <li><a>Distincții</a></li>
-          <li><a>Responsabilitate socială</a></li>
-          <li><a>Cariere</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Asistență clienți</h4>
-        <ul>
-          <li><a>Trimite un colet</a></li>
-          <li><a>Primește un colet</a></li>
-          <li><a>Tarife și timpi de livrare</a></li>
-          <li><a>Arie de acoperire</a></li>
-          <li><a>Puncte de lucru</a></li>
-          <li><a>Articole interzise</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Servicii internaționale</h4>
-        <ul>
-          <li><a>Internațional Standard</a></li>
-          <li><a>Internațional Economic</a></li>
-          <li><a>Colete mici internaționale</a></li>
-          <li><a>Comerț electronic transfrontalier</a></li>
-          <li><a>Transport internațional de marfă</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Soluții pe industrii</h4>
-        <ul>
-          <li><a>Electronice 3C</a></li>
-          <li><a>Încălțăminte și îmbrăcăminte</a></li>
-          <li><a>Alimente proaspete</a></li>
-          <li><a>Retail și HoReCa</a></li>
-          <li><a>Farmaceutice și sănătate</a></li>
-          <li><a>Piese auto și industrie</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Contactați-ne</h4>
-        <ul>
-          <li>Linie telefonică: 95338</li>
-          <li>Reclamații</li>
-          <li>Consultanță online</li>
-          <li>Cooperare de afaceri</li>
-        </ul>
-        <div class="footer-social">
-          <a class="social-icon" title="WeChat">WeChat</a>
-          <a class="social-icon" title="Weibo">Weibo</a>
-          <a class="social-icon" title="TikTok">TikTok</a>
-          <a class="social-icon" title="RedNote">RedNote</a>
+  <div class="wrap">
+    <div class="top">
+      <div class="f-brand">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="1" y="1" width="46" height="46" rx="12" fill="rgba(255,255,255,.12)"/>
+          <path d="M12 13 H19 V31 H36 V37 H12 Z" fill="#e89b35"/>
+          <path d="M25 13 H36 V24 L31 19 L25 25 Z" fill="#ffffff" opacity=".9"/>
+        </svg>
+        <div>
+          <b>LOGISTIC</b>
+          <p>Curierat național și internațional, urmărire live pe hartă reală și asistență dedicată 24/7.</p>
         </div>
       </div>
-    </div>
-
-    <!-- Friend Links -->
-    <div class="footer-friend-links">
-      <span>Linkuri utile:</span>
-      <a>SF Airlines</a>
-      <a>Hive Box</a>
-      <a>Shunxin Jieda</a>
-      <a>SF Holding</a>
-      <a>SF Tech</a>
-    </div>
-
-    <!-- Bottom Bar & Security -->
-    <div class="footer-bottom-bar">
-      <div class="footer-security">
-        <span>Site de încredere</span>
-        <span>Poliția Cibernetică</span>
-        <span>Site integru</span>
-        <span>Raportează conținut neadecvat</span>
+      <div class="f-col">
+        <h4>Navigare</h4>
+        <a href="#acasa">Acasă</a>
+        <a href="#servicii">Servicii</a>
+        <a href="#galerie">Poze Livrări</a>
+        <a href="#contact">Contact Agent</a>
       </div>
-      <div class="footer-legal">
-        <a>Termeni de utilizare</a> | <a>Politica de confidențialitate</a> | <a>Politica privind modulele cookie</a>
+      <div class="f-col">
+        <h4>Suport Agent</h4>
+        <p>Linie fierbinte: 0800 555 555</p>
+        <a href="mailto:nitounao@gmail.com">E-mail: nitounao@gmail.com</a>
+        <p>Zonă de livrare: Toată țara</p>
       </div>
-      <p>© 2024 SF Express. Toate drepturile rezervate | Guangdong ICP Nr. 08034243</p>
     </div>
+    <div class="f-legal">© 2026 LOGISTIC — Toate drepturile rezervate. Sărbători Fericite!</div>
   </div>
 </footer>
-<!-- Scroll Toolbar -->
-<div class="scroll-toolbar">
-  <div class="scroll-toolbar-item" onclick="alert('Linie telefonică clienți: 95338')">
-    <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/ic-custom-service.68053ea2.png" />
-    Asistență online
-  </div>
-  <div class="scroll-toolbar-item" onclick="window.location.href='mailto:nitounao@gmail.com'">
-    <img src="https://www-static.sf-express.com/ssr2_blue/_next/static/media/ic-cooperation.ed21a4b4.png" />
-    Cooperare
-  </div>
-</div>
-<!-- Spinner -->
-<div id="sfLoadingOverlay">
-  <img src="https://www-static.sf-express.com/favicon.ico" alt="SF Logo" class="sf-spin-logo" />
-  <div class="sf-loading-text">Se verifică informațiile AWB, vă rugăm să așteptați...</div>
+
+<!-- ===================== SPINNER ===================== -->
+<div class="spinner" id="spinner">
+  <div class="spin-ring"></div>
+  <p>Se verifică numărul AWB…</p>
 </div>
 
-<!-- Tracking Modal -->
-<div id="sfTrackingResult">
-  <div class="sf-result-box">
-    <div class="sf-result-header">
-      <h2>Informații de urmărire AWB</h2>
-      <button class="sf-close-btn" onclick="sfCloseResult()">×</button>
+<!-- ===================== MODAL URMĂRIRE ===================== -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Urmărire Colet">
+  <div class="mbox">
+    <div class="mhead">
+      <div class="mh-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="14" height="12" rx="2"/><path d="M15 10h4l3 3v5h-7z"/><circle cx="6" cy="19" r="1.6"/><circle cx="18" cy="19" r="1.6"/></svg></div>
+      <div>
+        <h2>Urmărire Colet</h2>
+        <div class="awb-chip" id="awbChip">AWB: —</div>
+      </div>
+      <button class="close-btn" id="closeBtn" aria-label="Închide">×</button>
     </div>
-    <div class="sf-result-body">
-      <div class="sf-logistics-banner">
-        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f406ae999b79.jpeg" alt="SF Logistics cargo aircraft">
-        <div class="sf-logistics-overlay">
-          <div class="sf-logistics-brand">
-            <div class="sf-logistics-logo">✈</div>
-            <div class="sf-logistics-text">
-              <div class="sf-logistics-name">SF <span>LOGISTICS</span></div>
-              <div class="sf-logistics-tag">Air Cargo · Global Express · România</div>
-            </div>
-          </div>
-          <i class="fa-solid fa-plane sf-logistics-plane"></i>
+
+    <div class="mbody">
+      <div class="prg-track"><div class="prg-fill" id="prgFill"></div></div>
+      <div class="prg-lbls"><span>Preluat</span><span>Vamă</span><span>Livrare</span></div>
+
+      <div class="mbrand">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="1" y="1" width="46" height="46" rx="12" fill="#092b21"/>
+          <path d="M12 13 H19 V31 H36 V37 H12 Z" fill="#e89b35"/>
+          <path d="M25 13 H36 V24 L31 19 L25 25 Z" fill="#ffffff" opacity=".9"/>
+        </svg>
+        <div>
+          <div class="mbrand-name">LOGISTIC</div>
+          <div class="mbrand-sub" id="mbrandSub">Locație curentă: —</div>
         </div>
+        <span class="badge-on-time">LA TIMP</span>
       </div>
 
-      <div class="sf-agent-box">
-        <div class="label">Adresa de e-mail a agentului responsabil</div>
-        <div class="email"><a href="mailto:nitounao@gmail.com">nitounao@gmail.com</a></div>
-      </div>
-      <div class="sf-greeting"><span class="sf-greeting-icon">🎄</span> Vă dorim, în avans, un Crăciun fericit și un An Nou fericit! <span class="sf-greeting-icon">🎄</span></div>
-
-      <div class="sf-details">
-        <div class="sf-details-header"><i class="fa-solid fa-box"></i> Detalii despre colet</div>
-        <table class="sf-awb-table">
-          <tr><td class="sf-awb-label">Articol</td><td class="sf-awb-value">Cutie metalică – 8 kg ⚖</td></tr>
-          <tr><td class="sf-awb-label">Data plecării din Danemarca</td><td class="sf-awb-value">10 decembrie 2026</td></tr>
-          <tr><td class="sf-awb-label">Sosire în România (Constanța)</td><td class="sf-awb-value">26 decembrie 2026</td></tr>
-          <tr><td class="sf-awb-label">Stare colet</td><td class="sf-awb-value"><span style="color:#b8860b;font-weight:700">Sosit în Constanța · în așteptarea vămuirii pentru procesarea adresei finale</span></td></tr>
-          <tr><td class="sf-awb-label">Locație curentă</td><td class="sf-awb-value">România (Constanța)</td></tr>
-          <tr><td class="sf-awb-label">Proprietar colet</td><td class="sf-awb-value">Nicoleta Anne</td></tr>
-          <tr><td class="sf-awb-label">Expeditor</td><td class="sf-awb-value">Lucia</td></tr>
-        </table>
-        <table class="sf-awb-table sf-details-block">
-          <tr><td class="sf-awb-label">Nume destinatar</td><td class="sf-awb-value">Vlad Ionică</td></tr>
-          <tr><td class="sf-awb-label">Localitatea</td><td class="sf-awb-value">Sat Buda (Com. Berzunți), nr. 10</td></tr>
-          <tr><td class="sf-awb-label">Județ</td><td class="sf-awb-value">Bacău</td></tr>
-          <tr><td class="sf-awb-label">Cod poștal</td><td class="sf-awb-value">607061</td></tr>
-          <tr><td class="sf-awb-label">Telefon destinatar</td><td class="sf-awb-value">0743177266</td></tr>
-          <tr><td class="sf-awb-label">Data livrării</td><td class="sf-awb-value">28 decembrie 2026</td></tr>
+      <div class="msec"><span class="bar"></span> Detalii Colet</div>
+      <div class="tblwrap">
+        <table class="dtable">
+          <tr><td class="k">Număr AWB</td><td class="v" id="awbRow">—</td></tr>
+          <tr><td class="k">Destinatar</td><td class="v" id="recipientRow">—</td></tr>
+          <tr><td class="k">Adresă de livrare</td><td class="v" id="addressRow">—</td></tr>
+          <tr><td class="k">Telefon destinatar</td><td class="v" id="phoneRow">—</td></tr>
+          <tr><td class="k">Data livrării</td><td class="v" id="dateRow">—</td></tr>
+          <tr><td class="k">Rută internațională</td><td class="v" id="routeRow">—</td></tr>
+          <tr><td class="k">Locația curentă</td><td class="v" id="locRow">—</td></tr>
+          <tr><td class="k">E-mail agent contact</td><td class="v"><a href="mailto:nitounao@gmail.com" style="color:#134e3c;font-weight:700">nitounao@gmail.com</a></td></tr>
+          <tr><td class="k">Linie fierbinte agent</td><td class="v">0800 555 555</td></tr>
+          <tr><td class="k">Stare</td><td class="v"><span class="st-pill" id="statusRow">—</span></td></tr>
         </table>
       </div>
 
-      <div class="sf-map-section-header"><i class="fa-solid fa-route"></i> Ruta de livrare · Danemarca → România</div>
-      <div class="sf-map-label">Locația curentă a coletului — Constanța, România</div>
-      <div class="sf-map-box">
-        <div id="sfRouteMap" style="width:100%;height:380px;display:block;"></div>
+      <!-- Banner roșu + Hartă Leaflet reală -->
+      <div class="route-banner" id="routeBanner">Ruta de livrare</div>
+      <div class="map-loc-label" id="mapLocTop">Locația curentă a coletului</div>
+      <div class="real-map-wrap">
+        <div id="liveMap"></div>
       </div>
-      <div class="sf-map-label">Locația curentă a coletului — Constanța, România</div>
+      <div class="map-loc-label" id="mapLocBottom">Locația curentă a coletului</div>
+
+      <div class="msec"><span class="bar"></span> Istoric Rută</div>
+      <ol class="timeline" id="timelineList"></ol>
     </div>
   </div>
 </div>
 
+<!-- ===================== CHATBOT AI ===================== -->
+<button class="chat-fab" id="chatFab" type="button" aria-label="Deschide Asistentul AI">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  Asistent AI
+</button>
+
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Asistent AI LOGISTIC">
+  <div class="chat-head">
+    <div>
+      <b>Asistent AI LOGISTIC</b>
+      <small>Online · Suport automat 24/7</small>
+    </div>
+    <button class="chat-close" id="chatClose" type="button" aria-label="Închide">×</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs">
+    <div class="msg bot">Bună ziua! Bine ați venit la LOGISTIC. Vă pot ajuta cu urmărirea coletului, livrări naționale sau contactarea unui agent.</div>
+  </div>
+  <div class="chat-quick">
+    <button type="button" data-q="Cum urmăresc coletul?">Urmărire colet</button>
+    <button type="button" data-q="Livrați în toată țara?">Livrare națională?</button>
+    <button type="button" data-q="Cum contactez un agent?">Contact agent</button>
+  </div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" type="text" placeholder="Scrieți un mesaj..." autocomplete="off">
+    <button type="submit">Trimite</button>
+  </form>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-// Banner Auto-Rotation Every 2 Seconds
-var slides = document.querySelectorAll('.banner-slide');
-var currentSlide = 0;
-var dotsContainer = document.getElementById('swiperDots');
-
-for(var i = 0; i < slides.length; i++) {
-  var dot = document.createElement('button');
-  dot.className = 'swiper-dot' + (i === 0 ? ' active' : '');
-  dot.setAttribute('onclick', 'goToSlide(' + i + ')');
-  dotsContainer.appendChild(dot);
-}
-
-function showSlide(index) {
-  slides.forEach(function(s) { s.classList.remove('active'); });
-  var dots = document.querySelectorAll('.swiper-dot');
-  dots.forEach(function(d) { d.classList.remove('active'); });
-  if(slides[index]) slides[index].classList.add('active');
-  if(dots[index]) dots[index].classList.add('active');
-  currentSlide = index;
-}
-
-function nextSlide() {
-  currentSlide = (currentSlide + 1) % slides.length;
-  showSlide(currentSlide);
-}
-
-function changeBanner(dir) {
-  currentSlide = (currentSlide + dir + slides.length) % slides.length;
-  showSlide(currentSlide);
-}
-
-function goToSlide(index) {
-  showSlide(index);
-}
-
-setInterval(nextSlide, 2000);
-
-// Services Tab Switch
-function switchTab(tab) {
-  var personalTab = document.getElementById('tabPersonal');
-  var businessTab = document.getElementById('tabBusiness');
-  var personalContent = document.getElementById('personalServices');
-  var businessContent = document.getElementById('businessServices');
-  
-  if(tab === 'personal') {
-    personalTab.classList.add('active');
-    businessTab.classList.remove('active');
-    personalContent.style.display = 'flex';
-    businessContent.style.display = 'none';
-  } else {
-    businessTab.classList.add('active');
-    personalTab.classList.remove('active');
-    businessContent.style.display = 'flex';
-    personalContent.style.display = 'none';
-  }
-}
-
-// Service Image Change on Hover
-function changeServiceImage(url) {
-  var img = document.getElementById('servicesMainImg');
-  if(img) img.src = url;
-}
-
-// Solution Background Change
-var solutionBgs = {
-  car: 'https://www-static.sf-express.com/ssr2_blue/_next/static/media/car-bg.2a5c8e5b.jpg',
-  hightech: 'https://www-static.sf-express.com/ssr2_blue/_next/static/media/hightech-bg.3858dbc6.jpg',
-  household: 'https://www-static.sf-express.com/ssr2_blue/_next/static/media/household-bg.da2bc529.png',
-  product: 'https://www-static.sf-express.com/ssr2_blue/_next/static/media/product-bg.5403e921.jpg',
-  fresh: 'https://www-static.sf-express.com/ssr2_blue/_next/static/media/fresh-bg.dc822f23.jpg',
-  ecommerce: 'https://www-static.sf-express.com/ssr2_blue/_next/static/media/ecommerce-bg.faa0d2ba.jpg',
-  medical: 'https://www-static.sf-express.com/ssr2_blue/_next/static/media/medical-bg.cf756f96.jpg',
-  finance: 'https://www-static.sf-express.com/ssr2_blue/_next/static/media/finance-bg.02d5fda9.jpg',
-  government: 'https://www-static.sf-express.com/ssr2_blue/_next/static/media/government-bg.5d17bbaa.jpg'
-};
-
-function changeSolutionBg(name) {
-  var bg = document.getElementById('solutionsBg');
-  if(bg && solutionBgs[name]) bg.src = solutionBgs[name];
-}
-
-// Industry Tab Switch
-var industryTabs = document.querySelectorAll('.industry-tab');
-industryTabs.forEach(function(tab) {
-  tab.addEventListener('click', function() {
-    industryTabs.forEach(function(t) { t.classList.remove('active'); });
-    tab.classList.add('active');
-  });
-});
-
-// Tracking System
-function sfTrackParcel() {
-  var input = document.getElementById('sfWaybillInput');
-  if(!input) return;
-  var code = input.value.trim().toUpperCase();
-  
-  if(code === 'SF62938134924') {
-    var overlay = document.getElementById('sfLoadingOverlay');
-    overlay.style.display = 'flex';
-    setTimeout(function() {
-      overlay.style.display = 'none';
-      document.getElementById('sfTrackingResult').style.display = 'flex';
-      sfInitRouteMap();
-    }, 3000);
-  } else {
-    alert('Vă rugăm să introduceți un număr AWB valid!');
-  }
-}
-
-// Route map: Copenhagen, Denmark -> Suceava, Romania (multi-country air route)
-var sfRouteMapInstance = null;
-var sfPlaneMarker = null;
-var sfPlaneAnim = null;
-function sfInitRouteMap() {
-  if (sfRouteMapInstance) {
-    setTimeout(function(){ sfRouteMapInstance.invalidateSize(); }, 100);
-    return;
-  }
-  if (typeof L === 'undefined') return;
-
-  // Route waypoints — Copenhagen → Berlin → Prague → Bratislava → Budapest → Constanța → Suceava
-  var copenhagen = [55.6761, 12.5683];   // Origin (Denmark)
-  var berlin     = [52.5200, 13.4050];
-  var prague     = [50.0755, 14.4378];
-  var bratislava = [48.1486, 17.1077];
-  var budapest   = [47.4979, 19.0402];
-  var constanta  = [44.1593, 28.6344];     // Current location (Constanța, România — customs)
-  var suceava    = [47.6385, 26.2510];     // Destination (Romania)
-
-  var route = [copenhagen, berlin, prague, bratislava, budapest, constanta, suceava];
-  var transit = [
-    { pt: berlin,     label: 'Berlin, Germania' },
-    { pt: prague,     label: 'Praga, Cehia' },
-    { pt: bratislava, label: 'Bratislava, Slovacia' },
-    { pt: budapest,   label: 'Budapesta, Ungaria' }
-  ];
-
-  sfRouteMapInstance = L.map('sfRouteMap', { scrollWheelZoom: false }).setView([50.8, 18.5], 5);
-
-  // Tile layer — Esri World Street Map (embeddable, no referrer/UA blocks like OSM)
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-    attribution: 'Tiles &copy; Esri — Source: Esri, HERE, Garmin, USGS',
-    maxZoom: 18
-  }).addTo(sfRouteMapInstance);
-
-  // Dashed red air-route line through all waypoints
-  L.polyline(route, {
-    color: '#DC1E32', weight: 4, dashArray: '10,8', opacity: 0.95, lineCap: 'round'
-  }).addTo(sfRouteMapInstance);
-
-  // Current-location marker (Constanța, România) — parcel is here for customs clearance
-  L.circleMarker(constanta, {
-    radius: 11, color: '#fff', weight: 3,
-    fillColor: '#DC1E32', fillOpacity: 1
-  }).addTo(sfRouteMapInstance).bindPopup('Locația curentă: Constanța, România — sosit, în așteptarea vămuirii pentru procesarea adresei finale');
-
-  // Origin marker (Copenhagen) — small navy dot where the parcel started
-  L.circleMarker(copenhagen, {
-    radius: 6, color: '#fff', weight: 2,
-    fillColor: '#002c5f', fillOpacity: 1
-  }).addTo(sfRouteMapInstance).bindPopup('Origine: Copenhaga, Danemarca');
-
-  // Intermediate transit markers (small navy dots)
-  transit.forEach(function(t){
-    L.circleMarker(t.pt, {
-      radius: 5, color: '#fff', weight: 2,
-      fillColor: '#002c5f', fillOpacity: 1
-    }).addTo(sfRouteMapInstance).bindPopup('Tranzit aerian: ' + t.label);
+(function(){
+  /* Meniu mobil */
+  var menuBtn = document.getElementById('menuBtn');
+  var mobileNav = document.getElementById('mobileNav');
+  menuBtn.addEventListener('click', function(){
+    mobileNav.classList.toggle('open');
   });
 
-  // Destination marker (Suceava)
-  var destIcon = L.divIcon({
-    html: '<div style="background:#002c5f;color:#fff;border:3px solid #fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.4);">📍</div>',
-    className: '', iconSize: [26, 26], iconAnchor: [13, 13]
-  });
-  L.marker(suceava, { icon: destIcon }).addTo(sfRouteMapInstance).bindPopup('Destinație: Suceava, România');
-
-  // Animated airplane icon moving along the route
-  var planeIcon = L.divIcon({
-    html: '<div style="font-size:24px;line-height:1;transform:rotate(0deg);filter:drop-shadow(0 2px 4px rgba(0,0,0,.4));">✈️</div>',
-    className: '', iconSize: [24, 24], iconAnchor: [12, 12]
-  });
-  sfPlaneMarker = L.marker(constanta, { icon: planeIcon }).addTo(sfRouteMapInstance);
-
-  // Animate the plane along the remaining leg: Constanța → Suceava
-  var animLeg = [constanta, suceava];
-  var seg = [];
-  for (var i = 0; i < animLeg.length - 1; i++) {
-    var a = animLeg[i], b = animLeg[i+1];
-    for (var s = 0; s < 60; s++) {
-      var f = s / 60;
-      seg.push([a[0] + (b[0]-a[0])*f, a[1] + (b[1]-a[1])*f]);
+  /* Înregistrări separate per cod AWB (fără fallback între colete) */
+  var SHIPMENTS = {
+    'QQ5352293': {
+      awb: 'QQ5352293',
+      recipient: 'Vlad Ionică',
+      address: 'Sat Buda, Comuna Berzunți, Nr. 10, Județul Bacău, CP 607061',
+      phone: '0743 177 266',
+      deliveryDate: '28 decembrie 2026',
+      route: 'Danemarca → România',
+      location: 'Constanța, România',
+      status: 'În tranzit · Constanța, România',
+      progress: '82%',
+      coords: [44.1598, 28.6348],
+      routeCoords: [
+        [55.6761, 12.5683],
+        [52.5200, 13.4050],
+        [50.0755, 14.4378],
+        [48.2082, 16.3738],
+        [47.4979, 19.0402],
+        [44.4268, 26.1025],
+        [44.1598, 28.6348]
+      ],
+      history: [
+        { state: 'done', icon: '✓', title: 'Colet preluat din Danemarca', meta: 'Copenhaga (DK) · 18.12.2026' },
+        { state: 'done', icon: '✓', title: 'În tranzit european', meta: 'Berlin (DE) → Viena (AT) → Budapesta (HU)' },
+        { state: 'now',  icon: '',  title: 'Sosit în depozitul regional', meta: 'Constanța, România · 26.12.2026 · <b>în curs</b>' },
+        { state: 'next', icon: '',  title: 'Livrare programată', meta: '28 decembrie 2026 · Sat Buda, Berzunți, Bacău · Tel: 0743 177 266' }
+      ]
+    },
+    'QQ12345': {
+      awb: 'QQ12345',
+      recipient: 'Client Demo',
+      address: 'Str. Memorandumului Nr. 12, Cluj-Napoca, CP 400114',
+      phone: '0722 000 111',
+      deliveryDate: '30 decembrie 2026',
+      route: 'Germania → România',
+      location: 'Cluj-Napoca, România',
+      status: 'În curs de sortare · Cluj-Napoca',
+      progress: '55%',
+      coords: [46.7712, 23.6236],
+      routeCoords: [
+        [48.1351, 11.5820],
+        [48.2082, 16.3738],
+        [47.4979, 19.0402],
+        [46.7712, 23.6236]
+      ],
+      history: [
+        { state: 'done', icon: '✓', title: 'Colet preluat', meta: 'München (DE) · 21.12.2026' },
+        { state: 'now',  icon: '',  title: 'Sortare hub regional', meta: 'Cluj-Napoca, România · <b>în curs</b>' },
+        { state: 'next', icon: '',  title: 'Livrare programată', meta: '30 decembrie 2026 · Tel: 0722 000 111' }
+      ]
     }
-  }
-  seg.push(animLeg[animLeg.length - 1]);
+  };
 
-  var idx = 0;
-  function animatePlane() {
-    var p = seg[idx];
-    var prev = seg[Math.max(0, idx - 1)];
-    var bearing = Math.atan2(p[1]-prev[1], p[0]-prev[0]) * 180 / Math.PI + 90;
-    sfPlaneMarker.setLatLng(p);
-    var el = sfPlaneMarker.getElement();
-    if (el) {
-      var inner = el.querySelector('div');
-      if (inner) inner.style.transform = 'rotate(' + bearing + 'deg)';
-    }
-    idx = (idx + 1) % seg.length;
-  }
-  sfPlaneAnim = setInterval(animatePlane, 120);
+  var input = document.getElementById('awb');
+  var card = document.getElementById('trackCard');
+  var errMsg = document.getElementById('trackErrMsg');
+  var btn = document.getElementById('trackBtn');
+  var spin = document.getElementById('spinner');
+  var modal = document.getElementById('modal');
+  var closeBtn = document.getElementById('closeBtn');
+  var mapInstance = null;
+  var mapLayerGroup = null;
 
-  // Fit bounds to show the full route with padding
-  sfRouteMapInstance.fitBounds(route, { padding: [40, 40] });
-  setTimeout(function(){ sfRouteMapInstance.invalidateSize(); }, 200);
-}
-
-function sfCloseResult() {
-  document.getElementById('sfTrackingResult').style.display = 'none';
-  if (sfPlaneAnim) { clearInterval(sfPlaneAnim); sfPlaneAnim = null; }
-}
-
-// Close modal when clicking outside
-document.getElementById('sfTrackingResult').addEventListener('click', function(e) {
-  if(e.target === this) sfCloseResult();
-});
-
-// Mobile menu
-var menuBtn = document.querySelector('.header-menu-btn');
-if(menuBtn) {
-  menuBtn.addEventListener('click', function() {
-    var nav = document.querySelector('.header-nav');
-    if(nav.style.display === 'flex') {
-      nav.style.display = 'none';
-    } else {
-      nav.style.display = 'flex';
-      nav.style.flexDirection = 'column';
-      nav.style.position = 'absolute';
-      nav.style.top = '60px';
-      nav.style.left = '0';
-      nav.style.right = '0';
-      nav.style.background = '#1a1a2e';
-      nav.style.padding = '20px';
-      nav.style.gap = '15px';
-    }
+  input.addEventListener('input', function(){
+    input.value = input.value.toUpperCase();
+    card.classList.remove('err');
+    errMsg.classList.remove('show');
   });
-}
+
+  function showError(msg){
+    errMsg.textContent = '⚠ ' + msg;
+    errMsg.classList.add('show');
+    card.classList.remove('err');
+    void card.offsetWidth;
+    card.classList.add('err');
+    input.focus();
+  }
+
+  function renderTimeline(history){
+    var list = document.getElementById('timelineList');
+    list.innerHTML = '';
+    history.forEach(function(item){
+      var li = document.createElement('li');
+      li.className = 'tl-item ' + item.state;
+      var dot = document.createElement('span');
+      dot.className = 'tl-dot';
+      dot.textContent = item.icon;
+      var body = document.createElement('div');
+      body.className = 'tl-body';
+      var title = document.createElement('div');
+      title.className = 'tl-title';
+      title.textContent = item.title;
+      var meta = document.createElement('div');
+      meta.className = 'tl-meta';
+      meta.innerHTML = item.meta;
+      body.appendChild(title);
+      body.appendChild(meta);
+      li.appendChild(dot);
+      li.appendChild(body);
+      list.appendChild(li);
+    });
+  }
+
+  function renderRealMap(shipment){
+    if(typeof L === 'undefined') return;
+    if(!mapInstance){
+      mapInstance = L.map('liveMap', { scrollWheelZoom: false }).setView(shipment.coords, 5);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, HERE, Garmin, USGS',
+        maxZoom: 18
+      }).addTo(mapInstance);
+      mapLayerGroup = L.layerGroup().addTo(mapInstance);
+    }
+
+    mapLayerGroup.clearLayers();
+
+    L.polyline(shipment.routeCoords, {
+      color: '#c62828',
+      weight: 4,
+      dashArray: '10, 8',
+      opacity: 0.9
+    }).addTo(mapLayerGroup);
+
+    shipment.routeCoords.slice(0, -1).forEach(function(pt, idx){
+      L.circleMarker(pt, {
+        radius: idx === 0 ? 7 : 5,
+        fillColor: '#1a2622',
+        color: '#ffffff',
+        weight: 2,
+        fillOpacity: 1
+      }).addTo(mapLayerGroup);
+    });
+
+    var pulseIcon = L.divIcon({
+      className: 'custom-pulse',
+      html: '<div class="pulse-dot"></div>',
+      iconSize: [18, 18],
+      iconAnchor: [9, 9]
+    });
+    L.marker(shipment.coords, { icon: pulseIcon })
+      .addTo(mapLayerGroup)
+      .bindPopup('<b>' + shipment.location + '</b><br>AWB ' + shipment.awb);
+
+    setTimeout(function(){
+      mapInstance.invalidateSize();
+      mapInstance.fitBounds(shipment.routeCoords, { padding: [24, 24] });
+    }, 150);
+  }
+
+  function openModal(shipment){
+    document.getElementById('awbChip').textContent = 'AWB: ' + shipment.awb;
+    document.getElementById('mbrandSub').textContent = 'Locație curentă: ' + shipment.location;
+    document.getElementById('awbRow').textContent = shipment.awb;
+    document.getElementById('recipientRow').textContent = shipment.recipient;
+    document.getElementById('addressRow').textContent = shipment.address;
+    document.getElementById('phoneRow').textContent = shipment.phone;
+    document.getElementById('dateRow').textContent = shipment.deliveryDate;
+    document.getElementById('routeRow').textContent = shipment.route;
+    document.getElementById('locRow').textContent = shipment.location;
+    document.getElementById('statusRow').textContent = shipment.status;
+    document.getElementById('routeBanner').textContent = 'Ruta de livrare • ' + shipment.route;
+    var locLabel = 'Locația curentă a coletului — ' + shipment.location;
+    document.getElementById('mapLocTop').textContent = locLabel;
+    document.getElementById('mapLocBottom').textContent = locLabel;
+
+    renderTimeline(shipment.history);
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+
+    var fill = document.getElementById('prgFill');
+    fill.style.width = '0%';
+    setTimeout(function(){ fill.style.width = shipment.progress; }, 60);
+    renderRealMap(shipment);
+  }
+
+  function closeModal(){
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function track(){
+    var cleaned = input.value.replace(/\s+/g, '').toUpperCase();
+    if(!cleaned){
+      showError('Vă rugăm să introduceți numărul AWB.');
+      return;
+    }
+    spin.classList.add('show');
+    setTimeout(function(){
+      spin.classList.remove('show');
+      var shipment = Object.prototype.hasOwnProperty.call(SHIPMENTS, cleaned) ? SHIPMENTS[cleaned] : null;
+      if(shipment){
+        errMsg.classList.remove('show');
+        openModal(shipment);
+      } else {
+        showError('Numărul AWB "' + input.value.trim() + '" nu a fost găsit.');
+      }
+    }, 650);
+  }
+
+  btn.addEventListener('click', track);
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); track(); }
+  });
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  /* Chatbot AI în română */
+  var chatFab = document.getElementById('chatFab');
+  var chatPanel = document.getElementById('chatPanel');
+  var chatClose = document.getElementById('chatClose');
+  var chatMsgs = document.getElementById('chatMsgs');
+  var chatForm = document.getElementById('chatForm');
+  var chatInput = document.getElementById('chatInput');
+
+  chatFab.addEventListener('click', function(){ chatPanel.classList.toggle('open'); });
+  chatClose.addEventListener('click', function(){ chatPanel.classList.remove('open'); });
+
+  function addMsg(text, who){
+    var d = document.createElement('div');
+    d.className = 'msg ' + who;
+    d.textContent = text;
+    chatMsgs.appendChild(d);
+    chatMsgs.scrollTop = chatMsgs.scrollHeight;
+  }
+
+  function botReply(q){
+    var t = q.toLowerCase();
+    var matchedKey = Object.keys(SHIPMENTS).find(function(code){
+      return t.indexOf(code.toLowerCase()) > -1;
+    });
+    if(matchedKey){
+      var s = SHIPMENTS[matchedKey];
+      return 'Coletul ' + s.awb + ' se află în ' + s.location + ', pe ruta ' + s.route + '. Data estimată de livrare: ' + s.deliveryDate + '.';
+    }
+    if(t.indexOf('urmăr') > -1 || t.indexOf('awb') > -1 || t.indexOf('colet') > -1){
+      return 'Introduceți codul AWB exact în căsuța din partea de sus a paginii și apăsați „Urmărește Coletul” pentru a vedea harta live.';
+    }
+    if(t.indexOf('național') > -1 || t.indexOf('țar') > -1 || t.indexOf('livr') > -1){
+      return 'Da! Livrăm în toată țara cu acoperire completă, curierat ușă la ușă și confirmare foto la predare.';
+    }
+    if(t.indexOf('agent') > -1 || t.indexOf('mail') > -1 || t.indexOf('telefon') > -1 || t.indexOf('contact') > -1){
+      return 'Ne puteți contacta non-stop la Linia Fierbinte: 0800 555 555 sau pe e-mail la nitounao@gmail.com.';
+    }
+    return 'Vă mulțumim pentru mesaj! Pentru asistență rapidă, contactați agentul nostru la nitounao@gmail.com sau sunați la 0800 555 555.';
+  }
+
+  chatForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var q = chatInput.value.trim();
+    if(!q) return;
+    addMsg(q, 'user');
+    chatInput.value = '';
+    setTimeout(function(){ addMsg(botReply(q), 'bot'); }, 350);
+  });
+
+  var quickBtns = document.querySelectorAll('.chat-quick button');
+  for(var i = 0; i < quickBtns.length; i++){
+    quickBtns[i].addEventListener('click', function(){
+      var q = this.getAttribute('data-q');
+      addMsg(q, 'user');
+      setTimeout(function(){ addMsg(botReply(q), 'bot'); }, 300);
+    });
+  }
+})();
 </script>
 </body>
 </html>
-```[cite: 1, 2, 3, 4, 5]
-
-```
